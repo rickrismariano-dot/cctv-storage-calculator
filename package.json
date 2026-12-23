@@ -1,0 +1,8 @@
+{
+  "name": "cctv-storage-calculator",
+  "version": "1.0.0",
+  "description": "Browser tool that sizes CCTV storage, RAID disks, network uplink and PoE budget",
+  "license": "MIT",
+  "author": "Rickris Mariano",
+  "scripts": { "test": "node --test tests/*.test.js", "snapshot": "node scripts/snapshot.js" }
+}

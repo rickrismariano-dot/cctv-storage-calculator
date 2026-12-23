@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCTV Storage and Bandwidth Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CCTV Storage and Bandwidth Calculator</h1>
+  <p>Size NVR storage, RAID disks, network uplink and PoE budget for a camera project.</p>
+</header>
+<main>
+  <section>
+    <h2>Project settings</h2>
+    <label>Retention (days)<input id="retentionDays" type="number" min="1" value="30"></label>
+    <label>Disk size (TB)<input id="diskTB" type="number" min="1" value="8"></label>
+    <label>RAID
+      <select id="raid"><option>None</option><option>RAID1</option><option selected>RAID5</option><option>RAID6</option><option>RAID10</option></select>
+    </label>
+    <label>Switch PoE budget (W)<input id="switchPoeBudgetW" type="number" min="0" value="740"></label>
+  </section>
+  <section>
+    <h2>Camera groups</h2>
+    <table id="groups">
+      <thead><tr><th>Name</th><th>Qty</th><th>Resolution</th><th>Codec</th><th>FPS</th><th>Scene</th><th>Hours/day</th><th>Record %</th><th>PoE W each</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p><button id="add" class="ghost" type="button">Add group</button></p>
+  </section>
+  <section>
+    <h2>Results</h2>
+    <div id="results"></div>
+  </section>
+</main>
+<footer>Bitrates are planning estimates for typical scenes. Check the camera maker's own calculator before ordering disks.</footer>
+<script src="sample-project.js"></script>
+<script src="calc.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
